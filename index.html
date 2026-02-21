@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News</title>
+    <!-- Google Fonts Import (Optional, adds the 'Inter' font specified in your original CSS) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- CSS Variables for Easy Maintenance --- */
+        :root {
+            --primary-color: #6a0dad;
+            --secondary-color: #9c27b0;
+            --text-dark: #333;
+            --text-light: #555;
+            --text-meta: #999;
+            --bg-light: #f1f2f6;
+            --card-bg: #fff;
+            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- General Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* --- Body --- */
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* --- Search Bar Section --- */
+        .search-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            max-width: 600px;
+            gap: 10px;
+            padding: 0 20px;
+        }
+
+        #search {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #search:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(106, 13, 173, 0.3);
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- News Grid --- */
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        /* --- News Card (Semantic <article>) --- */
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Top Gradient Animation Bar */
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .news-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* --- News Image --- */
+        .news-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Card Content --- */
+        .news-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .news-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #222;
+            line-height: 1.4;
+            transition: color 0.3s;
+        }
+
+        .news-card:hover h3 {
+            color: var(--primary-color);
+        }
+
+        /* --- Meta Data --- */
+        .meta {
+            font-size: 0.85rem;
+            color: var(--text-meta);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .meta .category {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .meta time {
+            font-style: normal;
+        }
+
+        /* --- Summary --- */
+        .summary {
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            transition: color 0.3s;
+        }
+
+        .news-card:hover .summary {
+            color: #333;
+        }
+
+        /* --- Read More Button --- */
+        .read-more {
+            align-self: flex-start;
+            text-decoration: none;
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
+            margin-top: auto;
+            /* Pushes button to bottom if content varies */
+        }
+
+        .read-more:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header .heading {
+                font-size: 2rem;
+            }
+
+            .news-card img {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-wrapper {
+                flex-direction: column;
+            }
+
+            #search,
+            button {
+                width: 100%;
+            }
+
+            .news-card img {
+                height: 180px;
+            }
+
+            .news-content h3 {
+                font-size: 1.15rem;
+            }
+
+            .summary {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 class="heading">Latest News</h1>
+    </header>
+
+    <main>
+        <div class="search-wrapper">
+            <!-- Fixed type="search" and added placeholder -->
+            <input type="search" id="search" placeholder="Search news..." aria-label="Search News">
+            <button onclick="getNews()">Search</button>
+        </div>
+
+        <div id="newsContainer" class="news-container">
+            <!-- Example Card Structure (To be replaced by JS) -->
+            <article class="news-card">
+                <img src="https://via.placeholder.com/400x250/6a0dad/ffffff?text=News+Image" alt="News Image">
+                <div class="news-content">
+                    <div class="meta">
+                        <span class="category">Technology</span>
+                        <time datetime="2026-02-19">Feb 19, 2026</time>
+                    </div>
+                    <h3>Revolutionary AI Chip Unveiled</h3>
+                    <p class="summary">
+                        Researchers have developed a new AI processing unit that is 10x faster than current market
+                        standards, promising to reshape the industry.
+                    </p>
+                    <a href="#" target="_blank" class="read-more">Read More</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
